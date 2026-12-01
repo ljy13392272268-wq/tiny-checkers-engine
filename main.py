@@ -15,10 +15,11 @@ for s in range(32):
   if 0<=x<8 and 0<=y<8:JP[s][d]=x*4+y//2
 MP=[0]*32;KP=[0]*32;CR=(4026531840,15)
 for s in range(32):
- r=s//4;f=(s%4)*2+r%2;v=(0,1,3,6,10,15,21,0)[r]
+ r=s//4;f=(s%4)*2+r%2;v=(0,0,2,4,7,11,16,0)[r]
  if 2<=r<=5 and 2<=f<=5:v+=3
- if r==0:v+=6 if f in(2,6) else 3 if f==4 else 0
- MP[s]=v;KP[s]=2*(min(f,7-f)+min(r,7-r))-6
+ if f==0 or f==7:v-=1
+ if r==0:v+=8 if f in(2,6) else 4 if f==4 else 0
+ MP[s]=v;KP[s]=3*(min(f,7-f)+min(r,7-r))-6
 def E(b,w,k,d):
  m=q=n=0
  for x,sg in((b,1),(w,-1)):
@@ -27,7 +28,7 @@ def E(b,w,k,d):
    if k>>s&1:m+=160*sg;q+=KP[t]*sg
    else:m+=100*sg;q+=MP[t]*sg
  v=m+q+m*(24-n)//80
- return v if d==0 else -v
+ return v+4 if d==0 else 4-v
 def u(a,s,kg,oc,th,tk,o,sd,pa):
  f=False
  for d in range(4):
