@@ -87,10 +87,12 @@ def S(b,w,k,sd,q,pl,gl,dp,a,be):
    if e[2]==3 and s<=a:return s
  ms.sort(key=lambda mv:1000000*(mv[:3]==(tm,tt,tc))+mv[2].bit_count()*16+(300 if (mv[0]|mv[1]<<5)in(K[pl*2],K[pl*2+1]) else 0),reverse=True)
  a0=a;bs=-M-1;bm=ms[0]
- for mv in ms:
+ for i,mv in enumerate(ms):
   f,t,c=mv[0],mv[1],mv[2]
   nb,nw,nk=A(b,w,k,sd,f,t,c)
-  s=-S(nb,nw,nk,1-sd,0 if c else q+1,pl+1,gl+1,dp-1,-be,-a)
+  z=(-be,-a)if i==0 else(-a-1,-a)
+  s=-S(nb,nw,nk,1-sd,0 if c else q+1,pl+1,gl+1,dp-1,*z)
+  if i and a<s<be:s=-S(nb,nw,nk,1-sd,0 if c else q+1,pl+1,gl+1,dp-1,-be,-a)
   if s>bs:bs=s;bm=mv
   if s>a:a=s
   if a>=be:
