@@ -66,7 +66,7 @@ def A(b,w,k,sd,f,t,c):
  elif CR[sd]>>t&1:nk|=1<<t
  return nb,nw,nk
 class X(Exception):pass
-V=[0];L=[0];D={};K=[0]*256;Y=[0]*2048
+V=[0];L=[0];D={};K=[0]*256
 M=100000
 def S(b,w,k,sd,q,pl,gl,dp,a,be):
  V[0]+=1
@@ -85,7 +85,7 @@ def S(b,w,k,sd,q,pl,gl,dp,a,be):
    if e[2]==1:return s
    if e[2]==2 and s>=be:return s
    if e[2]==3 and s<=a:return s
- ms.sort(key=lambda mv:(1000000 if mv[0]==tm and mv[1]==tt and mv[2]==tc else 0)+mv[2].bit_count()*16+(300 if (mv[0]|mv[1]<<5)in(K[pl*2],K[pl*2+1]) else 0)+min(Y[sd*1024+mv[0]|mv[1]<<5],200),reverse=True)
+ ms.sort(key=lambda mv:1000000*(mv[:3]==(tm,tt,tc))+mv[2].bit_count()*16+(300 if (mv[0]|mv[1]<<5)in(K[pl*2],K[pl*2+1]) else 0),reverse=True)
  a0=a;bs=-M-1;bm=ms[0]
  for mv in ms:
   f,t,c=mv[0],mv[1],mv[2]
@@ -94,7 +94,7 @@ def S(b,w,k,sd,q,pl,gl,dp,a,be):
   if s>bs:bs=s;bm=mv
   if s>a:a=s
   if a>=be:
-   if not c:K[pl*2+1]=K[pl*2];K[pl*2]=f|t<<5;Y[sd*1024+f|t<<5]+=dp*dp
+   if not c:K[pl*2+1]=K[pl*2];K[pl*2]=f|t<<5
    break
  fl=3 if bs<=a0 else 2 if bs>=be else 1
  D[key]=(dp,bs,fl,bm[0],bm[1],bm[2])
